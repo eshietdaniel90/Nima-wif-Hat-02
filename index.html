@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nima Wif Hat | $NWH</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{
+  background:#061226;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* PARTICLE CANVAS */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+/* FLOATING HATS */
+.hat{
+  position:fixed;
+  top:-40px;
+  font-size:26px;
+  opacity:.12;
+  pointer-events:none;
+  animation:fall linear infinite;
+  z-index:1;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  z-index:2;
+  padding:80px 20px;
+  animation:fadeUp 1.2s ease forwards;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+.logo{
+  width:160px;
+  border-radius:50%;
+  animation:pulse 3s infinite;
+  box-shadow:0 0 40px rgba(0,170,255,.6);
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+.hero h1{
+  font-size:3rem;
+  margin-top:20px;
+  text-shadow:0 0 20px rgba(0,170,255,.6);
+}
+
+.ticker{
+  font-size:1.4rem;
+  opacity:.85;
+  margin:10px 0 25px;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.buttons a{
+  background:white;
+  color:#061226;
+  padding:14px 26px;
+  border-radius:30px;
+  font-weight:bold;
+  text-decoration:none;
+  transition:.2s;
+}
+.buttons a:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 20px white;
+}
+
+/* CONTRACT */
+.ca-box{
+  background:#0f2a55;
+  margin:40px auto 0;
+  padding:18px;
+  border-radius:14px;
+  max-width:90%;
+  word-break:break-all;
+  box-shadow:0 0 25px rgba(0,170,255,.3);
+}
+
+/* GALLERY */
+.gallery{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:60px 20px;
+}
+.gallery img{
+  width:100%;
+  border-radius:18px;
+  transition:.4s;
+}
+.gallery img:hover{
+  transform:scale(1.08) rotate(1deg);
+  box-shadow:0 0 40px rgba(0,170,255,.6);
+}
+
+/* CURSOR GLOW */
+.cursor{
+  position:fixed;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:rgba(0,170,255,.3);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:999;
+  filter:blur(6px);
+}
+
+/* MOBILE */
+@media(max-width:600px){
+.hero h1{font-size:2.2rem}
+.logo{width:120px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="cursor"></div>
+
+<!-- FLOATING HATS -->
+<script>
+for(let i=0;i<30;i++){
+ const h=document.createElement("div");
+ h.className="hat";
+ h.innerText="🧢";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=6+Math.random()*10+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- HERO -->
+<section class="hero">
+<img src="https://res.cloudinary.com/dko0szyvh/image/upload/v1766085716/IMG_1322_zqq2mh.jpg" class="logo">
+<h1>Nima Wif Hat</h1>
+<p class="ticker">$NWH</p>
+
+<div class="buttons">
+<a href="https://x.com/richardheartwin/status/1987286860696330710?s=12" target="_blank">Twitter</a>
+<a href="https://dexscreener.com/solana/4QELJxecDiZyBviPaYFHdbkpFyRWnr2HXrC4Y9taYaHU" target="_blank">DexScreener</a>
+</div>
+
+<div class="ca-box">
+FxKpSWeLyr13sxQLo69qhvUTCYZgqiPhRcJ7iHwcpump
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+<img src="https://res.cloudinary.com/dko0szyvh/image/upload/v1766084999/IMG_1316_k93x3w.jpg">
+<img src="https://res.cloudinary.com/dko0szyvh/image/upload/v1766085023/IMG_1317_xvhkfl.jpg">
+<img src="https://res.cloudinary.com/dko0szyvh/image/upload/v1766085027/IMG_1320_esdfpb.jpg">
+<img src="https://res.cloudinary.com/dko0szyvh/image/upload/v1766085032/IMG_1318_ixynp5.jpg">
+</section>
+
+<!-- PARTICLES + CURSOR -->
+<script>
+const canvas=document.getElementById("particles"),
+ctx=canvas.getContext("2d");
+let w,h,particles=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
+window.onresize=resize;resize();
+
+for(let i=0;i<70;i++){
+particles.push({
+x:Math.random()*w,
+y:Math.random()*h,
+r:Math.random()*2+1,
+dx:(Math.random()-.5)*.4,
+dy:(Math.random()-.5)*.4
+});
+}
+function draw(){
+ctx.clearRect(0,0,w,h);
+particles.forEach(p=>{
+p.x+=p.dx;p.y+=p.dy;
+if(p.x<0||p.x>w)p.dx*=-1;
+if(p.y<0||p.y>h)p.dy*=-1;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(0,170,255,.6)";
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+/* CURSOR */
+const cursor=document.querySelector(".cursor");
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+</script>
+
+</body>
+</html>
